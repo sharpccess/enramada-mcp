@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tropikalstudio/enramada",
+  "title": "Enramada — Living Mind Maps",
+  "description": "Turn ideas into a mind map: free PNG poster + QR to a live animated map (4 days).",
+  "version": "1.0.1",
+  "websiteUrl": "https://enramada.tropikalstudio.com/agentes/",
+  "repository": {
+    "id": "1510406181",
+    "source": "github",
+    "url": "https://github.com/sharpccess/enramada-mcp"
+  },
+  "icons": [
+    {
+      "src": "https://enramada.tropikalstudio.com/app-icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://enramada.tropikalstudio.com/mcp"
+    }
+  ]
+}
