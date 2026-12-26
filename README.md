@@ -5,7 +5,7 @@
 
 Public remote **MCP server** for [Tropikal Enramada](https://enramada.tropikalstudio.com): turn an idea into a mind map, get a free PNG poster with a QR code, and open the **live animated map** (auto tour, edit, share) for 4 days. No account, no API key.
 
-- Official MCP Registry: `com.tropikalstudio/enramada` (v1.3.0)
+- Official MCP Registry: `com.tropikalstudio/enramada` (v1.3.1)
 - Agent guide: https://enramada.tropikalstudio.com/agentes/#mcp
 
 ## Endpoint
