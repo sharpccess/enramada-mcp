@@ -5,7 +5,7 @@
 
 Public remote **MCP server** for [Tropikal Enramada](https://enramada.tropikalstudio.com): turn an idea into a mind map, get a free PNG poster with a QR code, and open the **live animated map** (auto tour, edit, share) for 4 days. No account, no API key.
 
-- Official MCP Registry: `com.tropikalstudio/enramada` (v1.2.0)
+- Official MCP Registry: `com.tropikalstudio/enramada` (v1.3.0)
 - Agent guide: https://enramada.tropikalstudio.com/agentes/#mcp
 
 ## Endpoint
@@ -37,7 +37,7 @@ Clients that expect `streamable-http` can use that as the type, or simply the UR
 
 | Tool | Description |
 | --- | --- |
-| `enramada_crear_poster_publico` | Create a temporary mind map from a title and an indented outline. Required: `title`, `outline`. Optional: `preset`, `size` (`landscape`/`square`/`portrait`), `lang` (`es`/`en`/`pt`/`fr`/`de`) and, since server **v1.1.0**, `theme`, `liveBackdrop`, `linkStyle` and `nodeIcons`. Returns the map ID, live `viewUrl`, `renderUrl`/`renderUrlAuto` to bake the PNG in the agent's browser, share card and `tellUser`. |
+| `enramada_crear_poster_publico` | Create a temporary mind map from a title and an indented outline. Required: `title`, `outline`. Optional: `preset`, `size` (`landscape`/`square`/`portrait`), `lang` (`es`/`en`/`pt`/`fr`/`de`/`ko`/`zh`/`ja`/`it`/`id`/`vi`) and, since server **v1.1.0**, `theme`, `liveBackdrop`, `linkStyle` and `nodeIcons`. Returns the map ID, live `viewUrl`, `renderUrl`/`renderUrlAuto` to bake the PNG in the agent's browser, share card and `tellUser`. |
 | `enramada_leer_mapa_publico` | Read the outline, metadata and full `.enramada` document (with the applied visual options) of an existing temporary map by ID (until it expires). |
 | `enramada_info_publica` | Public info: server version, limits, presets, `visualOptions` (all enums and `preset` vs `theme` rules), endpoints, privacy and delivery rules. |
 
