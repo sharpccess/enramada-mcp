@@ -5,7 +5,7 @@
 
 Public remote **MCP server** for [Tropikal Enramada](https://enramada.tropikalstudio.com): turn an idea into a mind map, get a free PNG poster with a QR code, and open the **live animated map** (auto tour, edit, share) for 4 days. No account, no API key.
 
-- Official MCP Registry: `com.tropikalstudio/enramada` (v1.1.0)
+- Official MCP Registry: `com.tropikalstudio/enramada` (v1.2.0)
 - Agent guide: https://enramada.tropikalstudio.com/agentes/#mcp
 
 ## Endpoint
@@ -87,6 +87,47 @@ curl -sS https://enramada.tropikalstudio.com/mcp/ \
     }
   }'
 ```
+
+## Tablero analítico (server v1.2.0)
+
+`enramada_crear_poster_publico` keeps its exact schema (`title` + `outline` + visual options; `additionalProperties: false`): **it does not accept `tablero`**. Analytical boards live on Agent JSON nodes (`node.tablero`) and are created via **HTTP `POST /api/public.php`** with `{"map": {…Agent JSON…}}` and `Authorization: Bearer enramada_pub_7e3a9c1d5f2b8e4a6c0d9f1b3e5a7c2d` (public key by design; no account).
+
+**Keys inside `tablero` must ALWAYS be in Spanish** (`tipo`, `filas`, `columnas`, `celdas`, `texto`, `nota`, `marca`, `valor`, `peso`, `lado`, `grupo`, `estado`, `veredicto`, `acabado`, `totales`). If you write `type`, `rows`, `columns`, `cells` or `text` — or an invalid `tipo` — normalization **silently drops `tablero` with `ok: true`** (no error!). Node-level fields (`title`, `note`, `children`, `lang`) stay in English.
+
+| `tipo` | What it stores | Key rules |
+| --- | --- | --- |
+| `pros` | Pros & cons | `filas[].lado`: `"pro"` or `"contra"`, optional `nota`; `veredicto` kept (no `columnas`/`celdas`) |
+| `foda` | SWOT / FODA | `filas[].grupo`: `"f"`, `"d"`, `"o"` or `"a"`, optional `nota` (no `veredicto`) |
+| `checklist` | Checklist | `filas[].estado`: `"pendiente"`, `"hecho"`, `"riesgo"` or `"bloqueado"`, optional `nota` (no `veredicto`) |
+| `comparador` | Feature matrix | `columnas` `[{id, texto}]` (≤10); `filas[].celdas` keyed by column id with `marca` (`si`/`no`/`parcial`/`na`) and/or `texto` (≤80); `valor`, `peso` and `veredicto` are dropped |
+| `decision` | Weighted decision | `columnas` + `filas[].peso` (1–100, default 10); `celdas` keep **ONLY `valor`** (0–10, `marca`/`texto` dropped); `veredicto` kept |
+| `tabla` | Data table | `columnas`, `totales: true` (only `tabla`); `celdas` keep `marca`, `valor` (0–50000) and `texto` (≤80) |
+
+Limits and verification: `filas` ≤24, `texto` of row ≤120, `nota` ≤160, `veredicto` ≤200 (`pros`/`decision` only), `acabado` `"vivo"` (default) or `"sobrio"`, `w` 320–1600 and `h` 200–1100. Pass `"map"` and `"outline"` **never together** (422). Limits: ≤80 nodes, ≤6 levels, body ≤64 KB, TTL 4 days, 4 mints/min per IP. Verify by reading back `GET https://enramada.tropikalstudio.com/api/public.php?id=<id>` (or MCP `enramada_leer_mapa_publico` `{id}` → `result.structuredContent.doc`) and checking `tablero` survived on the node.
+
+```bash
+curl -sS https://enramada.tropikalstudio.com/api/public.php \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer enramada_pub_7e3a9c1d5f2b8e4a6c0d9f1b3e5a7c2d' \
+  -d '{
+    "size": "landscape",
+    "map": {
+      "title": "Lanzamiento",
+      "lang": "es",
+      "root": {
+        "title": "Lanzamiento",
+        "children": [
+          { "title": "Ventajas y riesgos", "tablero": { "tipo": "pros", "filas": [
+            { "texto": "Llegada temprana", "lado": "pro" },
+            { "texto": "Coste inicial", "lado": "contra" }
+          ], "veredicto": "Lanzar en fases" } }
+        ]
+      }
+    }
+  }'
+```
+
+The same `map` with `tablero` also works in authenticated API v1 (`POST /api/v1/validate.php` to validate and `POST /api/v1/maps.php` with a Bearer account token). The PNG is a still image; the tablero is interactive in the live map. Full details: https://enramada.tropikalstudio.com/agentes/#tablero-mcp
 
 ## Important: still PNG vs. animated map
 
